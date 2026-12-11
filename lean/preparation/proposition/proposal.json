@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$P_k(n)=\\prod_{i=1}^{k}(n+i)=u_k(n)v_k(n),\\qquad \\gcd\\bigl(u_k(n),v_k(n)\\bigr)=1.$$",
+      "id": "product-and-coprime-split",
+      "lean_fragment": "  let consecutiveProduct (n k : ℕ) : ℕ :=\n    (Finset.Icc 1 k).prod (fun i => n + i)\n  let singleExponentPart (m : ℕ) : ℕ :=\n    (m.primeFactors.filter (fun p => m.factorization p = 1)).prod (fun p => p)\n  let repeatedPrimePowerPart (m : ℕ) : ℕ :=\n    (m.primeFactors.filter (fun p => 2 ≤ m.factorization p)).prod\n      (fun p => p ^ (m.factorization p))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the factorization above, $v_k(n)$ is squarefree and every prime dividing $u_k(n)$ has exponent at least two. Thus $v_k(n)$ is the product of the primes with exponent exactly one in $P_k(n)$, and $u_k(n)$ is the product of the prime powers with exponent at least two, each taken with its full exponent in $P_k(n)$.",
+      "id": "prime-exponent-partition",
+      "lean_fragment": "  let singleExponentPart (m : ℕ) : ℕ :=\n    (m.primeFactors.filter (fun p => m.factorization p = 1)).prod (fun p => p)\n  let repeatedPrimePowerPart (m : ℕ) : ℕ :=\n    (m.primeFactors.filter (fun p => 2 ≤ m.factorization p)).prod\n      (fun p => p ^ (m.factorization p))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\exists k_0\\in\\mathbb{Z}_{\\ge 0}\\;\\forall k\\in\\mathbb{Z}_{>0},\\quad k>k_0\\ \\Longrightarrow\\ \\exists n_0\\in\\mathbb{Z}_{\\ge 0}\\;\\forall n\\in\\mathbb{Z}_{>0},\\quad n>n_0\\ \\Longrightarrow\\ v_k(n)>u_k(n).$$",
+      "id": "length-and-start-thresholds",
+      "lean_fragment": "  ∃ k₀ : ℕ, ∀ k : ℕ, k₀ < k →\n    ∃ n₀ : ℕ, ∀ n : ℕ, n₀ < n →\n      repeatedPrimePowerPart (consecutiveProduct n k) <\n        singleExponentPart (consecutiveProduct n k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a single threshold $k_0$ such that, for every length $k>k_0$, there is a threshold $n_0(k)$ for which $v_k(n)>u_k(n)$ for every $n>n_0(k)$?",
+      "id": "strict-single-exponent-dominance",
+      "lean_fragment": "      repeatedPrimePowerPart (consecutiveProduct n k) <\n        singleExponentPart (consecutiveProduct n k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The thresholds are nonnegative integers. An empty product equals $1$.",
+      "id": "natural-domains-and-empty-products",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  let consecutiveProduct (n k : ℕ) : ℕ :=\n    (Finset.Icc 1 k).prod (fun i => n + i)\n  let singleExponentPart (m : ℕ) : ℕ :=\n    (m.primeFactors.filter (fun p => m.factorization p = 1)).prod (fun p => p)\n  let repeatedPrimePowerPart (m : ℕ) : ℕ :=\n    (m.primeFactors.filter (fun p => 2 ≤ m.factorization p)).prod\n      (fun p => p ^ (m.factorization p))\n  ∃ k₀ : ℕ, ∀ k : ℕ, k₀ < k →\n    ∃ n₀ : ℕ, ∀ n : ℕ, n₀ < n →\n      repeatedPrimePowerPart (consecutiveProduct n k) <\n        singleExponentPart (consecutiveProduct n k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3d687bff81b3917ce7aed8b997b0cdc890e1d713",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement reconstructs the unique coprime factors from prime exponents and asks whether the exponent-one factor is strictly larger at every sufficiently large start for each length beyond one common threshold.",
+      "credit": "Paul Erdős posed the conjecture in equation 22 of his 1985 paper. He cited Mahler for the small-prime estimate and stated on the following page that he had yet to prove the conjecture.",
+      "motivation": "Erdős cited Mahler’s estimate because, for each fixed length, the contribution of primes at most that length is eventually bounded by the starting value raised to any power greater than one.",
+      "statement": "For each positive starting integer $n$ and length $k$, use the coprime factorization\n\n$$P_k(n)=\\prod_{i=1}^{k}(n+i)=u_k(n)v_k(n),\\qquad \\gcd\\bigl(u_k(n),v_k(n)\\bigr)=1.$$\n\nIn the factorization above, $v_k(n)$ is squarefree and every prime dividing $u_k(n)$ has exponent at least two. Thus $v_k(n)$ is the product of the primes with exponent exactly one in $P_k(n)$, and $u_k(n)$ is the product of the prime powers with exponent at least two, each taken with its full exponent in $P_k(n)$.\n\nDoes there exist a single threshold $k_0$ such that, for every length $k>k_0$, there is a threshold $n_0(k)$ for which $v_k(n)>u_k(n)$ for every $n>n_0(k)$?\n\n$$\\exists k_0\\in\\mathbb{Z}_{\\ge 0}\\;\\forall k\\in\\mathbb{Z}_{>0},\\quad k>k_0\\ \\Longrightarrow\\ \\exists n_0\\in\\mathbb{Z}_{\\ge 0}\\;\\forall n\\in\\mathbb{Z}_{>0},\\quad n>n_0\\ \\Longrightarrow\\ v_k(n)>u_k(n).$$",
+      "title": "Erdős’s conjecture on primes occurring once in products of consecutive integers"
+    },
+    "zh": {
+      "contribution": "形式化按素因子的指数构造原文的两个互素因子，完整表达对每个超过统一门槛的长度，起点充分大时一次素因子乘积严格占优的猜想。",
+      "credit": "保罗·埃尔德什在一九八五年的论文中以第二十二式提出该猜想，并在下一页说明自己尚未证明。他引用马勒关于小素数贡献的定理作为动机。",
+      "motivation": "埃尔德什援引马勒的估计作为动机。固定长度后，对任意大于一的实指数，当起点充分大时，不超过该长度的素数对乘积贡献的完整素数幂乘积小于起点的相应次幂。",
+      "statement": "对每个正整数起点 $n$ 和正整数长度 $k$，取下列互素分解。\n\n$$P_k(n)=\\prod_{i=1}^{k}(n+i)=u_k(n)v_k(n),\\qquad \\gcd\\bigl(u_k(n),v_k(n)\\bigr)=1.$$\n\n上述分解中，$v_k(n)$ 无平方因子，且 $u_k(n)$ 的每个素因子的指数至少为二。因此，$v_k(n)$ 是 $P_k(n)$ 中指数恰为一的素数之积，$u_k(n)$ 是 $P_k(n)$ 中指数至少为二的素数幂之积，每个素数幂均取其在 $P_k(n)$ 中的完整指数。\n\n是否存在一个统一的长度门槛 $k_0$，使得每个长度 $k>k_0$ 都有一个起点门槛 $n_0(k)$，且对所有 $n>n_0(k)$ 恒有 $v_k(n)>u_k(n)$？\n\n$$\\exists k_0\\in\\mathbb{Z}_{\\ge 0}\\;\\forall k\\in\\mathbb{Z}_{>0},\\quad k>k_0\\ \\Longrightarrow\\ \\exists n_0\\in\\mathbb{Z}_{\\ge 0}\\;\\forall n\\in\\mathbb{Z}_{>0},\\quad n>n_0\\ \\Longrightarrow\\ v_k(n)>u_k(n).$$",
+      "title": "埃尔德什关于连续整数乘积中一次素因子的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-031638-F772-ErdosConsecutiveProductSingleExponentFactorDominance",
+  "review_scope": {
+    "boundary_cases": "Lengths and starts equal to their respective thresholds are outside the claim. Empty products have value one, and equality of the two factors fails the asserted strict comparison.",
+    "correspondence": {
+      "conclusion": "For each admissible pair the exponent-one factor strictly exceeds the repeated prime-power factor. The Lean comparison puts the repeated factor on the left of less-than.",
+      "correspondence": "The frozen Lean target keeps the factors, strict comparison and order of the four quantifiers from the paper and the frozen manuscript.",
+      "definitions": "Equation 21 gives the unique coprime decomposition. The closed interval indexes the consecutive factors, and the two prime-exponent filters construct its two components.",
+      "hypotheses": "There is one nonnegative length cutoff, followed by a nonnegative cutoff for the start at each larger length. The two strict tail conditions ensure positive length and start.",
+      "reviewer": "site-review-3AHBQchPI8iMqneO0PvZlvvJ5EnBL00pQIvook_fowE",
+      "scope": "The source is Paul Erdős’s separate conjecture in equation 22. The preceding uniqueness conjecture about the starting value twenty-three and the subsequent binomial-coefficient conjecture in equation 23 are separate original questions.",
+      "source_statement": "Page 361 of Erdős’s 1985 article asks in equation 22 whether the exponent-one factor eventually exceeds the repeated prime-power factor at each sufficiently large fixed length."
+    },
+    "dependencies": "Mathlib provides natural number factorization and finite products. The conjecture assumes no estimate from Mahler, whose bound on the contribution of small primes is cited as motivation.",
+    "domains": "The thresholds, length, starting value, product and both factors are natural numbers. Strict comparison with a nonnegative threshold selects positive lengths and starting values.",
+    "nonvacuity": "The two tails are infinite for every admissible choice of cutoff. The positive consecutive product has a well-defined unique prime factorization for each pair in those tails.",
+    "preparer": "site-publication-3d687bff81b3917ce7aed8b997b0cdc890e1d713",
+    "reviewer": "site-review-3AHBQchPI8iMqneO0PvZlvvJ5EnBL00pQIvook_fowE",
+    "source_sha256": "52c8af2417285cac88c1c031dc8622a583e45c46fb6154e1121520f1e6e6549f",
+    "target_digest": "eda8663b79a50877944b94896315d56700b955409294a1f6eed01f29d658282f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Original journal page 361, equation 22 and the preceding equation 21 defining the coprime factors. See also the opening paragraph on page 362.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the conjecture. He cited a theorem of Mahler about the contribution of small primes as motivation.",
+    "revision": "3d687bff81b3917ce7aed8b997b0cdc890e1d713",
+    "sha256": "52c8af2417285cac88c1c031dc8622a583e45c46fb6154e1121520f1e6e6549f"
+  },
+  "source_digest": "52c8af2417285cac88c1c031dc8622a583e45c46fb6154e1121520f1e6e6549f",
+  "sources": {
+    "README.md": {
+      "sha256": "52c8af2417285cac88c1c031dc8622a583e45c46fb6154e1121520f1e6e6549f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let consecutiveProduct (n k : ℕ) : ℕ :=\n    (Finset.Icc 1 k).prod (fun i => n + i)\n  let singleExponentPart (m : ℕ) : ℕ :=\n    (m.primeFactors.filter (fun p => m.factorization p = 1)).prod (fun p => p)\n  let repeatedPrimePowerPart (m : ℕ) : ℕ :=\n    (m.primeFactors.filter (fun p => 2 ≤ m.factorization p)).prod\n      (fun p => p ^ (m.factorization p))\n  ∃ k₀ : ℕ, ∀ k : ℕ, k₀ < k →\n    ∃ n₀ : ℕ, ∀ n : ℕ, n₀ < n →\n      repeatedPrimePowerPart (consecutiveProduct n k) <\n        singleExponentPart (consecutiveProduct n k)\n",
+    "state": "preparing",
+    "target_digest": "eda8663b79a50877944b94896315d56700b955409294a1f6eed01f29d658282f"
+  },
+  "target_id": "proposition"
+}
