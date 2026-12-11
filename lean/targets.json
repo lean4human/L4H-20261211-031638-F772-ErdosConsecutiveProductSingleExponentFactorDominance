@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-031638-F772-ErdosConsecutiveProductSingleExponentFactorDominance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive starting integer $n$ and length $k$, use the coprime factorization\n\n$$P_k(n)=\\prod_{i=1}^{k}(n+i)=u_k(n)v_k(n),\\qquad \\gcd\\bigl(u_k(n),v_k(n)\\bigr)=1.$$\n\nIn the factorization above, $v_k(n)$ is squarefree and every prime dividing $u_k(n)$ has exponent at least two. Thus $v_k(n)$ is the product of the primes with exponent exactly one in $P_k(n)$, and $u_k(n)$ is the product of the prime powers with exponent at least two, each taken with its full exponent in $P_k(n)$.\n\nDoes there exist a single threshold $k_0$ such that, for every length $k>k_0$, there is a threshold $n_0(k)$ for which $v_k(n)>u_k(n)$ for every $n>n_0(k)$?\n\n$$\\exists k_0\\in\\mathbb{Z}_{\\ge 0}\\;\\forall k\\in\\mathbb{Z}_{>0},\\quad k>k_0\\ \\Longrightarrow\\ \\exists n_0\\in\\mathbb{Z}_{\\ge 0}\\;\\forall n\\in\\mathbb{Z}_{>0},\\quad n>n_0\\ \\Longrightarrow\\ v_k(n)>u_k(n).$$",
+          "title": "Erdős’s conjecture on primes occurring once in products of consecutive integers",
+          "value": "The conjecture asks whether, once the block length is large enough, the primes of exponent one dominate the repeated prime powers for every sufficiently large starting integer at each fixed length."
+        },
+        "zh": {
+          "statement": "对每个正整数起点 $n$ 和正整数长度 $k$，取下列互素分解。\n\n$$P_k(n)=\\prod_{i=1}^{k}(n+i)=u_k(n)v_k(n),\\qquad \\gcd\\bigl(u_k(n),v_k(n)\\bigr)=1.$$\n\n上述分解中，$v_k(n)$ 无平方因子，且 $u_k(n)$ 的每个素因子的指数至少为二。因此，$v_k(n)$ 是 $P_k(n)$ 中指数恰为一的素数之积，$u_k(n)$ 是 $P_k(n)$ 中指数至少为二的素数幂之积，每个素数幂均取其在 $P_k(n)$ 中的完整指数。\n\n是否存在一个统一的长度门槛 $k_0$，使得每个长度 $k>k_0$ 都有一个起点门槛 $n_0(k)$，且对所有 $n>n_0(k)$ 恒有 $v_k(n)>u_k(n)$？\n\n$$\\exists k_0\\in\\mathbb{Z}_{\\ge 0}\\;\\forall k\\in\\mathbb{Z}_{>0},\\quad k>k_0\\ \\Longrightarrow\\ \\exists n_0\\in\\mathbb{Z}_{\\ge 0}\\;\\forall n\\in\\mathbb{Z}_{>0},\\quad n>n_0\\ \\Longrightarrow\\ v_k(n)>u_k(n).$$",
+          "title": "埃尔德什关于连续整数乘积中一次素因子的猜想",
+          "value": "该猜想问，对于每个足够大的固定长度，起点充分大时，指数恰为一的素数之积是否始终大于重复素数幂之积。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Original journal page 361, equation 22 and the preceding equation 21 defining the coprime factors. See also the opening paragraph on page 362.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the conjecture. He cited a theorem of Mahler about the contribution of small primes as motivation.",
+        "revision": "3d687bff81b3917ce7aed8b997b0cdc890e1d713",
+        "sha256": "52c8af2417285cac88c1c031dc8622a583e45c46fb6154e1121520f1e6e6549f"
+      },
+      "state": "preparing",
+      "target_digest": "eda8663b79a50877944b94896315d56700b955409294a1f6eed01f29d658282f"
+    }
+  }
 }
