@@ -24,6 +24,30 @@
           "value": "该猜想问，对于每个足够大的固定长度，起点充分大时，指数恰为一的素数之积是否始终大于重复素数幂之积。"
         }
       },
+      "review": {
+        "boundary_cases": "Lengths and starts equal to their respective thresholds are outside the claim. Empty products have value one, and equality of the two factors fails the asserted strict comparison.",
+        "correspondence": {
+          "conclusion": "For each admissible pair the exponent-one factor strictly exceeds the repeated prime-power factor. The Lean comparison puts the repeated factor on the left of less-than.",
+          "correspondence": "The frozen Lean target keeps the factors, strict comparison and order of the four quantifiers from the paper and the frozen manuscript.",
+          "definitions": "Equation 21 gives the unique coprime decomposition. The closed interval indexes the consecutive factors, and the two prime-exponent filters construct its two components.",
+          "hypotheses": "There is one nonnegative length cutoff, followed by a nonnegative cutoff for the start at each larger length. The two strict tail conditions ensure positive length and start.",
+          "reviewer": "site-review-3AHBQchPI8iMqneO0PvZlvvJ5EnBL00pQIvook_fowE",
+          "scope": "The source is Paul Erdős’s separate conjecture in equation 22. The preceding uniqueness conjecture about the starting value twenty-three and the subsequent binomial-coefficient conjecture in equation 23 are separate original questions.",
+          "source_statement": "Page 361 of Erdős’s 1985 article asks in equation 22 whether the exponent-one factor eventually exceeds the repeated prime-power factor at each sufficiently large fixed length."
+        },
+        "dependencies": "Mathlib provides natural number factorization and finite products. The conjecture assumes no estimate from Mahler, whose bound on the contribution of small primes is cited as motivation.",
+        "domains": "The thresholds, length, starting value, product and both factors are natural numbers. Strict comparison with a nonnegative threshold selects positive lengths and starting values.",
+        "evidence": {
+          "audit_sha256": "fc07fc44eadac5ca5ebf8e8a132e120a7820e8e1bcae7b9b2e8dfd3ec458ce79",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2b593682ba4a2286977b5d15efa7ea0cc81aeede32dd35441c9d6baa8db3c370"
+        },
+        "nonvacuity": "The two tails are infinite for every admissible choice of cutoff. The positive consecutive product has a well-defined unique prime factorization for each pair in those tails.",
+        "preparer": "site-publication-3d687bff81b3917ce7aed8b997b0cdc890e1d713",
+        "reviewer": "site-review-3AHBQchPI8iMqneO0PvZlvvJ5EnBL00pQIvook_fowE",
+        "source_sha256": "52c8af2417285cac88c1c031dc8622a583e45c46fb6154e1121520f1e6e6549f",
+        "target_digest": "eda8663b79a50877944b94896315d56700b955409294a1f6eed01f29d658282f"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "3d687bff81b3917ce7aed8b997b0cdc890e1d713",
         "sha256": "52c8af2417285cac88c1c031dc8622a583e45c46fb6154e1121520f1e6e6549f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "eda8663b79a50877944b94896315d56700b955409294a1f6eed01f29d658282f"
     }
   }
