@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For positive length, the first factor is the start plus one and the last is the start plus the length. The interval is empty at length zero.",
+      "clause": "product-and-coprime-split",
+      "conclusion": "The disjoint prime supports give coprimality, and multiplication combines their full prime powers to recover the consecutive product.",
+      "definitions": "The closed interval from one through the length indexes the factors immediately after the start. The two filters partition the prime support of that positive product.",
+      "dependencies": "Mathlib supplies finite intervals, finite products and natural number factorization. Unique prime factorization gives the identity and coprimality.",
+      "hypotheses": "Each indexed factor is positive because the start is a natural number and each index is at least one. The resulting product is positive.",
+      "nonvacuity": "Every admissible pair of start and length yields one positive product with a well-defined, unique factorization.",
+      "quantifiers": "Equation 21 defines the factors for each positive starting value and each positive block length used in the conjecture.",
+      "scope_and_credit": "The product and its unique coprime split come from equation 21 on printed page 361 of Paul Erdős’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An exponent equal to two belongs to the repeated factor. A prime absent from the product belongs to neither filter. An empty filter gives a factor of one.",
+      "clause": "prime-exponent-partition",
+      "conclusion": "The squarefree factor contains exactly the primes of exponent one. Each other prime divides only the repeated factor, with its original exponent.",
+      "definitions": "The exponent-one filter contributes the prime itself to the squarefree factor. The at-least-two filter contributes the prime raised to its full exponent to the repeated factor.",
+      "dependencies": "Natural number prime support and factorization provide the positive exponents, and finite products collect the prime powers in each group.",
+      "hypotheses": "A prime in the support of a positive integer has a strictly positive exponent, so exactly one of the two exponent tests applies.",
+      "nonvacuity": "Each factor is defined even when one group of primes is empty. The statement therefore applies to products of all allowed factorizations.",
+      "quantifiers": "The exponent conditions apply separately to each prime in the support of the product, for every admissible start and length.",
+      "scope_and_credit": "The squarefree and repeated-power clauses are Erdős’s definitions immediately following equation 21 on printed page 361.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality with either cutoff lies outside its strict tail. Nonnegative witnesses suffice because a cutoff may be enlarged while preserving eventual validity.",
+      "clause": "length-and-start-thresholds",
+      "conclusion": "For every admitted length all sufficiently large starts lie in the range of the strict dominance assertion.",
+      "definitions": "The natural number witnesses denote the length cutoff and the starting-value cutoff. The latter is quantified after the length has been fixed.",
+      "dependencies": "The natural number order expresses the two strict tails directly. The theorem of Mahler supplies motivation in the paper.",
+      "hypotheses": "Both implications use strict inequalities. Because the cutoffs are natural numbers, the lengths and starting values in their respective tails are positive.",
+      "nonvacuity": "For every cutoff there are infinitely many larger natural numbers. This applies to the length tail and to each starting-value tail.",
+      "quantifiers": "One length threshold is chosen first. For each larger length a starting-value threshold may be chosen, and the comparison holds for every start beyond it.",
+      "scope_and_credit": "The nested thresholds transcribe Erdős’s sentence introducing equation 22 on printed page 361, with a separate starting cutoff for each length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of the factors fails the strict comparison at any included pair of start and length.",
+      "clause": "strict-single-exponent-dominance",
+      "conclusion": "Erdős writes the exponent-one factor greater than the repeated factor. Lean states the same strict comparison with the repeated factor on the left.",
+      "definitions": "The left operand of the Lean less-than expression is the repeated prime-power factor and the right operand is the exponent-one factor of the same product.",
+      "dependencies": "The inequality depends on the two finite products of prime powers defined above it and the ordinary order on natural numbers.",
+      "hypotheses": "The comparison uses the two factors of one positive consecutive product at the length and starting value admitted by the cutoffs.",
+      "nonvacuity": "Each starting-value tail contains actual products to compare. Finitely many failing starting values at a fixed length can lie below its threshold.",
+      "quantifiers": "The comparison is required for every starting value beyond the cutoff chosen for the particular admitted length.",
+      "scope_and_credit": "The strict direction is exactly equation 22. Erdős states on printed page 362 that he has yet to prove it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive block can have an empty prime filter. A length of zero gives an empty interval and lies outside the asserted tail.",
+      "clause": "natural-domains-and-empty-products",
+      "conclusion": "An empty set of included primes contributes a factor of one, and the same finite product convention applies to the interval of indices.",
+      "definitions": "The three finite products use the natural number multiplication operation, whose identity element is one.",
+      "dependencies": "Finite products in Mathlib use the multiplicative identity for empty index sets. The natural number type supplies the nonnegative domain.",
+      "hypotheses": "The nonnegative cutoff domain and the strict cutoff tests ensure positive inputs to the comparison in the conjecture.",
+      "nonvacuity": "A cutoff of zero is admissible and its strict tail still includes every positive integer. A positive cutoff also leaves an infinite tail.",
+      "quantifiers": "Both cutoff witnesses range over the natural numbers, as do the length and start variables quantified after them.",
+      "scope_and_credit": "The manuscript makes the cutoff domains and empty-product convention explicit while keeping the factors and comparison from Erdős’s equations 21 and 22.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2b593682ba4a2286977b5d15efa7ea0cc81aeede32dd35441c9d6baa8db3c370",
+  "repository": "lean4human/L4H-20261211-031638-F772-ErdosConsecutiveProductSingleExponentFactorDominance",
+  "reviewer_operation": "site-review-3AHBQchPI8iMqneO0PvZlvvJ5EnBL00pQIvook_fowE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The scan on printed page 361 supplies the unique coprime split and exact prime-exponent conditions in equation 21, the two strict threshold tests in the sentence preceding equation 22, and the direction of the strict comparison in equation 22. The opening discussion on page 362 confirms that Erdős had yet to prove equation 22. The frozen manuscript and Lean declaration preserve the positive consecutive product, the two factors, the dependence of the starting cutoff on the length, and the comparison for every start in its tail.",
+  "source_digest": "52c8af2417285cac88c1c031dc8622a583e45c46fb6154e1121520f1e6e6549f",
+  "target_id": "proposition"
+}
